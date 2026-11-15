@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import 'tailwindcss';
+
+/*
+ * ---------------------------------------------------------------------------
+ * SYNAPSE DESIGN TOKENS
+ * ---------------------------------------------------------------------------
+ * Concept: Synapse is about *connections* — the way one idea fires into the
+ * next, the way a citation links one paper's thinking to another's. The
+ * palette leans into a night-sky, neural-electricity feeling (deep blue-slate
+ * grounds, a violet "signal" accent) rather than a generic dark-mode default,
+ * paired with a warm coral for AI-touched moments and a teal for the graph's
+ * citation edges — so the graph itself can carry two-color meaning instead of
+ * a single lonely accent.
+ *
+ * Explicitly avoided: cream+serif+terracotta, near-black+single neon accent,
+ * and hairline-newspaper styling — none of those said anything specific about
+ * a citation-graph research tool.
+ *
+ * Type: Space Grotesk (display), DM Sans (body/UI), and DM Mono (metadata).
+ *
+ * Layout: quiet, disciplined cards and forms (10px radius, 1px hairline
+ * borders, no heavy shadows) so all the visual energy is free to live in the
+ * graph — the one place Synapse is allowed to be loud.
+ *
+ * Signature element: the "synapse mark" — a small node-and-synapse glyph
+ * (see SynapseMark.jsx) reused deliberately as the logo, the loading
+ * indicator, and empty-state illustration. One motif, three jobs.
+ * ---------------------------------------------------------------------------
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ink: #f3f1e9;
+  --ink-raised: #fbfaf5;
+  --ink-overlay: #ebece4;
+  --border: #d9ddd2;
+  --border-strong: #b9c2b4;
+  --text: #17282a;
+  --text-muted: #5d6d6b;
+  --text-faint: #8b9891;
+  --violet: #315ee8;
+  --violet-strong: #2348bd;
+  --violet-soft: #e3ebff;
+  --coral: #e57857;
+  --coral-soft: #fae7df;
+  --teal: #087f76;
+  --teal-soft: #dcefe9;
+  --amber: #ad761f;
+  --danger: #c85450;
+  --shadow-color: 165deg 22% 34%;
+}
+
+.dark {
+  --ink: #101a1c;
+  --ink-raised: #172426;
+  --ink-overlay: #203033;
+  --border: #2c4040;
+  --border-strong: #3d5653;
+  --text: #edf1e9;
+  --text-muted: #a1b2aa;
+  --text-faint: #72827d;
+  --violet: #91aaff;
+  --violet-strong: #aec0ff;
+  --violet-soft: #1d2a4a;
+  --coral: #f4a182;
+  --coral-soft: #3a2826;
+  --teal: #62c6b4;
+  --teal-soft: #173a37;
+  --amber: #e1b65f;
+  --danger: #f18b7c;
+}
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-overlay: var(--ink-overlay);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+
+  --color-violet: var(--violet);
+  --color-violet-strong: var(--violet-strong);
+  --color-violet-soft: var(--violet-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-amber: var(--amber);
+  --color-danger: var(--danger);
+
+  --radius-card: 0.7rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--color-violet-soft);
+    color: var(--color-violet-strong);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .font-mono-tight {
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
+  }
+
+  .surface-grid {
+    background-image: linear-gradient(to right, color-mix(in srgb, var(--border) 28%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--border) 28%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .animate-rise { animation: rise-in 0.45s ease-out both; }
+  .animate-rise-delay { animation: rise-in 0.45s 0.1s ease-out both; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes signal-pulse {
+  0%, 100% { opacity: .5; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.signal-pulse { animation: signal-pulse 2.4s ease-in-out infinite; }
